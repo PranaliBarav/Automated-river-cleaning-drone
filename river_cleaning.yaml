@@ -1,0 +1,40 @@
+# River Cleaning Drone - Ultralytics YOLO dataset config
+# Example usage: yolo train data=river_cleaning.yaml model=yolo11n.pt imgsz=640 epochs=100
+#
+# Folder layout (create this yourself):
+# datasets/river_cleaning
+# ├── images/train, images/val, images/test
+# └── labels/train, labels/val, labels/test   (YOLO .txt files, one per image)
+
+path: ../datasets/river_cleaning # dataset root dir
+train: images/train
+val: images/val
+test: images/test # optional
+
+# Classes
+# 0-12: taken from COCO (original COCO id in brackets) - useful floating/river objects
+# 13-18: NOT in COCO - you must collect and label these yourself (drone river images)
+names:
+  0: bottle # COCO 39
+  1: cup # COCO 41
+  2: wine glass # COCO 40
+  3: bowl # COCO 45
+  4: fork # COCO 42
+  5: knife # COCO 43
+  6: spoon # COCO 44
+  7: handbag # COCO 26
+  8: backpack # COCO 24
+  9: suitcase # COCO 28
+  10: umbrella # COCO 25
+  11: sports ball # COCO 32
+  12: boat # COCO 8 (obstacle / avoid)
+  13: person # COCO 0 (safety: never collect, avoid)
+  # --- custom classes (label your own river images) ---
+  14: plastic_bag
+  15: can
+  16: wrapper
+  17: styrofoam
+  18: floating_debris
+
+# COCO id -> new id remap (use when converting COCO labels to this dataset):
+# {39: 0, 41: 1, 40: 2, 45: 3, 42: 4, 43: 5, 44: 6, 26: 7, 24: 8, 28: 9, 25: 10, 32: 11, 8: 12, 0: 13}
